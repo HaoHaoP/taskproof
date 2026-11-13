@@ -13,6 +13,7 @@
 region:   <region slug, e.g. header-buttons; optional with 参照物:, `none` = not counted>
 口径:     <reference is a STORE (mutable — you owe it a write-back): /abs/path.md#anchor>
 参照物:   <reference is IMMUTABLE: /abs/prototype.html:1028-1066, or screenshot:/abs/shot.png>
+tier:     <local | frontier>   <!-- local = the cheap model; only with an acceptance that fails when the change is absent -->
 <!-- 口径: and 参照物: are alternatives — fill exactly ONE of the two, delete the other. -->
 
 ## Root cause
