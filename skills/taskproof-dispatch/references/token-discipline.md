@@ -124,7 +124,9 @@ Two questions decide it: can you write the acceptance command without re-reading
 - single pass: no chain where step N's parameters come from step N-1's measurement;
 - no browser, screenshot or DOM measurement.
 
-**When in doubt, stay on the normal model.** A cheap card that reports `done` with green acceptance while changing nothing costs more than the tokens it saved.
+**When in doubt, ask one question instead: can I write an acceptance that fails if the change is absent?** If you can name the file(s) and write that assertion, run the card cheap first — a cheap failure costs a retry, a cloud card costs money on every attempt. Reserve the normal model for cards that need judgement you cannot assert (locating the fault, changing an assertion's meaning, interaction semantics, browser measurement). If you can neither name the files nor falsify a no-op, use the normal model.
+
+**A cheap-tier card's acceptance must be able to tell "did the work" from "bailed at step one".** The lane's `eslint && build` will happily stay green when nothing changed: one cheap card reported `done` with a green acceptance and a diff that touched nothing. Every cheap-tier card therefore carries its own check aimed at a symbol that only exists after the edit (`grep -q "<new symbol>" <file>`, or a test that asserts the new behaviour), and the operator re-runs that check during review.
 
 Escalate to the normal model on any of these — never a third attempt:
 
