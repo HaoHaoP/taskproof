@@ -227,17 +227,23 @@ jobs:
 
             **English**
 
-            - **The web board now matches the 0.5.0 interface.** The board bundled in the
-              0.5.0 wheel still showed the previous UI and was missing the new DISPO column.
-              This release includes the updated board. The terminal and desktop installers in
-              0.5.0 were already current; only the board opened with `taskproof board` after a
-              `pip install` was affected.
+            - **Per-card reasoning effort.** `taskproof run --reasoning` now accepts
+              `none`, `low`, `high`, and `max` (previously only `none` and `high`).
+              The codex adapter passes the value straight through as
+              `model_reasoning_effort`.
+            - **Card header records the level.** The card templates gained a
+              `reasoning:` line.
+            - **Dispatch docs.** The dispatch skill and the token-discipline notes
+              describe how to pick the level from the card's difficulty.
 
             **中文**
 
-            - **网页看板现已与 0.5.0 的界面一致。** 0.5.0 的 wheel 中随附的看板仍是旧界面，
-              缺少新增的 DISPO 列；本版已更新这份看板。0.5.0 的终端和桌面安装包已经是新版本，
-              只有通过 `pip install` 安装后运行 `taskproof board` 打开的看板受影响。
+            - **按卡选思考强度。** `taskproof run --reasoning` 现在接受 `none`、`low`、
+              `high`、`max` 四档（此前只有 `none` 和 `high`）。codex 适配器原样传成
+              `model_reasoning_effort`。
+            - **卡头记录档位。** 卡模板新增 `reasoning:` 行。
+            - **派活手册。** dispatch skill 与 token-discipline（中英）补充了按难度
+              选档的判据。
 
       # `release: published` cannot route here on its own: this Release is created
       # with the run's automatic GITHUB_TOKEN, and events raised by that token do
