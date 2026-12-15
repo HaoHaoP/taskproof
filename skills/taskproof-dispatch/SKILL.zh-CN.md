@@ -180,7 +180,7 @@ taskproof run my-lane --adapter codex --timeout 1800 "$(cat /tmp/cards/tp-card19
 - `--adapter`：`codex` / `claude` / `gemini` / `opencode` / `custom:<cmd>`。
 - `--timeout`：秒；取值链 `--timeout` > 道的 `timeout` > `[defaults] timeout` > 内置 1800。
 - `--idle-timeout`：秒；无进展看门狗，日志字节数与工作树指纹**都**静默才算停摆，`0` = 关闭。抬墙钟时别忘了同时抬它，否则看门狗先动手。
-- `--reasoning none`：关掉 worker 的思考；`--model <m>` 换模型 —— 只对**可枚举、机器可判**的卡用（铁律 11，见第 9 节）。
+- `--reasoning <none|low|high|max>`：worker 的思考强度（codex 适配器原样传给 `model_reasoning_effort`，不传 = harness 默认）；`--model <m>` 换模型。强度按卡的难度选：改动面小、机械可枚举的卡 `low`；常规卡默认（`high`）；跨模块排查、口径判断、多文件语义改动 `max`；`none` 只给可枚举、机器可判的卡（铁律 11，见第 9 节）。档位写在卡头的 `reasoning:` 行，发车方据此路由。
 - `--cap N`：只为这一次发车抬高全局上限。
 - `--worktree`：仓边上一棵一次性检出，有改动就保留。**一次性手段**：声明了 `workspace = "worktree"` 的道有长驻工作区，两者同时出现时以道的工作区为准。
 - 卡放文件、`$(cat ...)` 传入：省去转义，也方便备份与重跑。

@@ -12,6 +12,7 @@ region:   <区域 slug，如 header-buttons；参照物是不可变来源时可�
 口径:     <参照物是 store（会变、你欠它一次回写）：/绝对路径.md#锚点>
 参照物:   <参照物是不可变来源：/绝对路径/原型.html:1028-1066，或 screenshot:/绝对路径/截图.png>
 tier:     <local | frontier>   <!-- local = 便宜档，卡里必须再带一条「改动不在就必红」的断言 -->
+reasoning: <low | high | max | none>   <!-- worker 思考强度；不写 = 用 harness 默认；none = 关思考，只给可判的卡 -->
 <!-- `口径:` 与 `参照物:` 二选一，只填一个，另一个删掉。 -->
 
 ## 根因

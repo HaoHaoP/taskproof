@@ -160,6 +160,17 @@ class RunCliTest(CliBase):
         self.run_cli("--workspace", self.ws, "init")
         self.write_registry()
 
+    def test_run_accepts_all_reasoning_levels(self):
+        parser = cli.build_parser()
+        for value in ["none", "low", "high", "max"]:
+            args = parser.parse_args(["run", "x", "brief", "--reasoning", value])
+            self.assertEqual(args.reasoning, value)
+
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as raised:
+                parser.parse_args(["run", "x", "brief", "--reasoning", "turbo"])
+        self.assertEqual(raised.exception.code, 64)
+
     def test_run_immediately_runs_to_completion(self):
         code, out = self.run_cli(
             "--workspace", self.ws, "--json", "run", "proj", "now",

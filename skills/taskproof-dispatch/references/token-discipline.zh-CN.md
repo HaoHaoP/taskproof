@@ -98,6 +98,8 @@ cd /absolute/path/to/repo && python -m unittest tests.test_cli.TestDispatch.test
 
 两级，逐卡决定。
 
+**先定思考强度，再谈降档。** `--reasoning` 收 `none / low / high / max`，不写就用 harness 默认。按卡的形状选：改动面小、机械可枚举 → `low`；常规卡 → 默认；跨模块排查、口径或设计判断 → `max`；`none` 只留给下面一级的卡。判据与拆卡同源：失败时只看 diff 定不了性的卡，越要抬档。
+
 **一级 —— `--reasoning none`，以及配了便宜模型时的 `--model <cheap>`。** 判据是这张卡**可枚举、机器可判**：
 
 - 文档对镜（中文那份与英文那份必须说同一件事）

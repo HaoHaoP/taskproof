@@ -100,6 +100,8 @@ The failure mode this section exists to stop: the main agent finishes a card, no
 
 Two levels, decided per card.
 
+**Set the thinking effort first; downgrade second.** `--reasoning` accepts `none / low / high / max`; omitted means the harness default. Pick by the card's shape: small, mechanical, enumerable → `low`; ordinary → default; cross-module investigation, judgement calls or design decisions → `max`; reserve `none` for the level-1 cards below. Same test as card splitting: the less legible a failure is from the diff alone, the higher the effort.
+
 **Level 1 — `--reasoning none`, and `--model <cheap>` when a cheap model is configured.** Legal when the card is enumerable and machine-checkable:
 
 - documentation mirroring (a zh file and its en counterpart must say the same thing)

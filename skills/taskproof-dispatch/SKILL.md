@@ -180,7 +180,7 @@ taskproof run my-lane --adapter codex --timeout 1800 "$(cat /tmp/cards/tp-card19
 - `--adapter`: `codex` / `claude` / `gemini` / `opencode` / `custom:<cmd>`.
 - `--timeout`: seconds; the chain is `--timeout` > the lane's `timeout` > `[defaults] timeout` > built-in 1800.
 - `--idle-timeout`: seconds; the no-progress watchdog, alive only while **both** log bytes and the tree fingerprint fall silent, `0` = off. Raise it whenever you raise the wall clock, or the watchdog fires first.
-- `--reasoning none`: turn the worker's reasoning off, and `--model <m>` swap the model — only for cards that are enumerable and machine-checkable (rule 11, section 9).
+- `--reasoning <none|low|high|max>`: the worker's thinking effort (the codex adapter passes it through as `model_reasoning_effort`; omitted = the harness default); `--model <m>` swaps the model. Pick by card difficulty: `low` for small, mechanical, enumerable cards; the default (`high`) for ordinary cards; `max` for cross-module investigation, judgement calls and multi-file semantic changes; `none` only for cards that are enumerable and machine-checkable (rule 11, section 9). Record the level in the card header's `reasoning:` line; the dispatcher routes on it.
 - `--cap N`: a one-off global cap for this dispatch only.
 - `--worktree`: a fresh checkout beside the repository, kept when it has changes. A *one-off*: a lane that declares `workspace = "worktree"` has a long-lived checkout instead, and that one wins.
 - Card in a file, passed with `$(cat ...)`: saves escaping, and makes backup and re-runs easy.

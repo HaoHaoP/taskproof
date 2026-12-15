@@ -123,7 +123,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("brief", help="what the agent should do")
     p.add_argument("--adapter", default="codex", help="codex | claude | gemini | opencode | custom:<cmd>")
     p.add_argument("--model")
-    p.add_argument("--reasoning", choices=["none", "high"])
+    p.add_argument("--reasoning", choices=["none", "low", "high", "max"])
     p.add_argument("--read-only", action="store_true", help="read-only sandbox; acceptance is skipped")
     p.add_argument(
         "--worktree",
